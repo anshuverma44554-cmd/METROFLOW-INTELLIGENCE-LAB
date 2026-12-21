@@ -267,22 +267,36 @@ export default function CinematicIntro({ serviceChannels = 4, onComplete }) {
   const audioRef = useRef(null);
   const finishedRef = useRef(false);
   const exitTimerRef = useRef(null);
+  const mountedRef = useRef(true);
+  const onCompleteRef = useRef(onComplete);
+
+  useEffect(() => {
+    onCompleteRef.current = onComplete;
+  }, [onComplete]);
+
+  const triggerExitRef = useRef(null);
 
   const triggerExit = () => {
     if (finishedRef.current) return;
     finishedRef.current = true;
     setExiting(true);
     if (audioRef.current) {
-      audioRef.current.setEnabled(false);
+      audioRef.current.setEnabled(false, { playCue: false });
     }
     exitTimerRef.current = window.setTimeout(() => {
-      onComplete();
+      onCompleteRef.current();
     }, 520);
   };
 
   useEffect(() => {
+    triggerExitRef.current = triggerExit;
+  });
+
+  useEffect(() => {
+    mountedRef.current = true;
     audioRef.current = new IntroAmbientAudio();
     return () => {
+      mountedRef.current = false;
       if (exitTimerRef.current) {
         window.clearTimeout(exitTimerRef.current);
         exitTimerRef.current = null;
@@ -298,12 +312,12 @@ export default function CinematicIntro({ serviceChannels = 4, onComplete }) {
   useEffect(() => {
     const onKeyDown = (e) => {
       if (e.key === 'Escape') {
-        triggerExit();
+        triggerExitRef.current?.();
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  });
+  }, []);
 
   // Fallback timer for reduced-motion or non-WebGL mode
   useEffect(() => {
@@ -312,20 +326,31 @@ export default function CinematicIntro({ serviceChannels = 4, onComplete }) {
     const start = performance.now();
     const timer = window.setInterval(() => {
       const sec = ((performance.now() - start) / duration) * TOTAL_DURATION;
-      setElapsed(Math.min(TOTAL_DURATION, sec));
+      const clamped = Math.min(TOTAL_DURATION, sec);
+      setElapsed(clamped);
+      if (audioRef.current) {
+        audioRef.current.update(clamped);
+      }
       if (sec >= TOTAL_DURATION) {
         window.clearInterval(timer);
-        triggerExit();
+        triggerExitRef.current?.();
       }
     }, 50);
     return () => window.clearInterval(timer);
-  });
+  }, [reducedMotion, webglOk]);
 
   const handleToggleSound = () => {
     const next = !soundOn;
     setSoundOn(next);
     if (audioRef.current) {
-      audioRef.current.setEnabled(next);
+      audioRef.current.setEnabled(next).then((ok) => {
+        if (!mountedRef.current) return;
+        if (next && !ok) {
+          setSoundOn(false);
+        }
+      });
+    } else if (next) {
+      setSoundOn(false);
     }
   };
 
