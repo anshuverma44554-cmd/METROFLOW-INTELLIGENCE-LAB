@@ -1,0 +1,201 @@
+.guided-demo-card {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 60;
+  width: min(400px, calc(100vw - 28px));
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--aurora-border);
+  background-color: rgba(11, 26, 33, 0.96);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.56);
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  animation: section-reveal 260ms var(--ease-cinematic);
+}
+
+.guided-demo__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.guided-demo__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--teal-border);
+  background-color: var(--teal-soft);
+  color: var(--aurora);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.guided-exit-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 26px;
+  padding: 0 9px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-default);
+  background: transparent;
+  color: var(--slate);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  transition: color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.guided-exit-btn:hover {
+  color: var(--pearl);
+  border-color: var(--aurora);
+}
+
+.guided-demo__body {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.guided-demo__title {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--pearl);
+}
+
+.guided-demo__subtitle {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--teal);
+}
+
+.guided-demo__text {
+  margin-top: 4px;
+  font-size: 12.5px;
+  line-height: 1.52;
+  color: var(--slate);
+}
+
+.guided-try-btn {
+  margin-top: 8px;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--lavender-border);
+  background-color: var(--lavender-soft);
+  color: var(--lavender);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  transition: background-color var(--transition-fast);
+}
+
+.guided-try-btn:hover {
+  background-color: rgba(169, 155, 255, 0.22);
+}
+
+.guided-try-btn--blue {
+  border-color: var(--teal-border);
+  background-color: var(--teal-soft);
+  color: var(--aurora);
+}
+
+.guided-try-btn--blue:hover {
+  background-color: rgba(0, 201, 183, 0.22);
+}
+
+.guided-demo__footer {
+  padding-top: 10px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.guided-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.guided-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: rgba(135, 148, 157, 0.3);
+}
+
+.guided-dot--done {
+  background-color: var(--lavender);
+}
+
+.guided-dot--active {
+  width: 18px;
+  border-radius: 4px;
+  background-color: var(--teal);
+}
+
+.guided-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.guided-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-default);
+  background-color: var(--bg-surface-inset);
+  color: var(--pearl);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.guided-nav-btn:hover:not(:disabled) {
+  background-color: var(--bg-hover);
+  border-color: var(--aurora);
+}
+
+.guided-nav-btn:disabled {
+  opacity: 0.36;
+  cursor: not-allowed;
+}
+
+.guided-nav-btn--primary {
+  border-color: var(--teal);
+  background-color: var(--teal);
+  color: #061418;
+}
+
+.guided-nav-btn--primary:hover {
+  background-color: var(--teal-hover);
+}
+
+@media (max-width: 640px) {
+  .guided-demo-card {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    width: auto;
+  }
+}

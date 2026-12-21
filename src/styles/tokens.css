@@ -1,0 +1,84 @@
+/*
+ * METROFLOW INTELLIGENCE LAB — Obsidian, Deep Petrol & Electric Teal Design System
+ * 100% offline system typography stacks (zero external fonts or CDNs)
+ */
+
+:root {
+  /* Core Palette */
+  --obsidian: #080b10;
+  --obsidian-elevated: #0d141a;
+  --petrol: #102b35;
+  --petrol-deep: #0b1d24;
+  --petrol-soft: #153642;
+  --teal: #00c9b7;
+  --teal-hover: #14dbca;
+  --teal-soft: rgba(0, 201, 183, 0.12);
+  --teal-border: rgba(0, 201, 183, 0.38);
+  --aurora: #65e7f2;
+  --aurora-soft: rgba(101, 231, 242, 0.1);
+  --aurora-border: rgba(101, 231, 242, 0.34);
+  --lavender: #a99bff;
+  --lavender-soft: rgba(169, 155, 255, 0.12);
+  --lavender-border: rgba(169, 155, 255, 0.36);
+  --pearl: #f2f5f4;
+  --slate: #87949d;
+  --slate-dim: #5d6a73;
+
+  /* Semantic Status (restrained) */
+  --status-ready: #00c9b7;
+  --status-ready-muted: rgba(0, 201, 183, 0.12);
+  --status-ready-border: rgba(0, 201, 183, 0.36);
+
+  --status-warn: #f0b86c;
+  --status-warn-muted: rgba(240, 184, 108, 0.12);
+  --status-warn-border: rgba(240, 184, 108, 0.38);
+
+  --status-danger: #f07178;
+  --status-danger-muted: rgba(240, 113, 120, 0.14);
+  --status-danger-border: rgba(240, 113, 120, 0.42);
+
+  /* Mapped Surface & Hairline Tokens */
+  --bg-void: var(--obsidian);
+  --bg-canvas: var(--obsidian);
+  --bg-surface: #0d1a20;
+  --bg-surface-elevated: var(--petrol);
+  --bg-surface-inset: #091217;
+  --bg-hover: #14323d;
+
+  --border-subtle: rgba(135, 148, 157, 0.16);
+  --border-default: rgba(135, 148, 157, 0.24);
+  --border-strong: rgba(101, 231, 242, 0.34);
+
+  --text-primary: var(--pearl);
+  --text-secondary: var(--slate);
+  --text-muted: var(--slate-dim);
+
+  /* Offline-safe Editorial & Technical Font Stacks */
+  --font-display: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+  --font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Cascadia Code', 'SF Mono', ui-monospace, Consolas, monospace;
+
+  /* Geometry */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+
+  /* Subtle Architectural Elevation */
+  --shadow-panel: 0 1px 0 rgba(242, 245, 244, 0.04) inset, 0 16px 36px rgba(0, 0, 0, 0.34);
+  --shadow-stage: 0 24px 60px rgba(0, 0, 0, 0.48);
+  --shadow-teal-glow: 0 0 0 1px rgba(0, 201, 183, 0.28), 0 8px 24px rgba(0, 201, 183, 0.16);
+
+  /* Motion Language — Calm, Precise, Controlled */
+  --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-snap: cubic-bezier(0.2, 0, 0, 1);
+  --transition-fast: 160ms var(--ease-cinematic);
+  --transition-base: 280ms var(--ease-cinematic);
+  --transition-slow: 480ms var(--ease-cinematic);
+
+  /* Spacing Rhythm */
+  --nav-height: 68px;
+  --panel-padding: 18px;
+  --layout-gap: 16px;
+}

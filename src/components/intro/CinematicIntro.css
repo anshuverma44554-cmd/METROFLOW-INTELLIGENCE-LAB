@@ -1,0 +1,308 @@
+.cinematic-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background-color: #060a0e;
+  overflow: hidden;
+  opacity: 1;
+  transition:
+    opacity 580ms var(--ease-cinematic),
+    transform 660ms var(--ease-cinematic);
+}
+
+.cinematic-intro--exiting {
+  opacity: 0;
+  transform: scale(1.015);
+  pointer-events: none;
+}
+
+.intro-canvas-layer {
+  position: absolute;
+  inset: 0;
+}
+
+.intro-static-backdrop {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 45%, #102b35 0%, #080b10 72%);
+}
+
+.intro-grid-overlay {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(101, 231, 242, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(101, 231, 242, 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.intro-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at center, transparent 40%, rgba(8, 11, 16, 0.65) 100%),
+    linear-gradient(to bottom, rgba(8, 11, 16, 0.56) 0%, transparent 18%, transparent 78%, rgba(8, 11, 16, 0.8) 100%);
+}
+
+.intro-topbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  padding: 22px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.intro-whisper {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  color: rgba(242, 245, 244, 0.76);
+}
+
+.intro-whisper__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--teal);
+  animation: intro-pulse 2s ease-in-out infinite;
+}
+
+@keyframes intro-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
+.intro-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.intro-pill-btn,
+.intro-skip-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 15px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  backdrop-filter: blur(10px);
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.intro-pill-btn {
+  border: 1px solid rgba(135, 148, 157, 0.32);
+  background-color: rgba(8, 11, 16, 0.72);
+  color: var(--slate);
+}
+
+.intro-pill-btn:hover {
+  color: var(--pearl);
+  border-color: var(--aurora);
+}
+
+.intro-pill-btn--active {
+  color: var(--aurora);
+  border-color: var(--teal);
+  background-color: var(--teal-soft);
+}
+
+.intro-skip-btn {
+  border: 1px solid rgba(242, 245, 244, 0.36);
+  background-color: rgba(16, 43, 53, 0.65);
+  color: var(--pearl);
+}
+
+.intro-skip-btn:hover {
+  background-color: var(--teal);
+  border-color: var(--teal);
+  color: #061418;
+}
+
+.intro-brand-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 720ms var(--ease-cinematic),
+    transform 720ms var(--ease-cinematic);
+}
+
+.intro-brand-stage--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.intro-brand-scrim {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(8, 11, 16, 0.78) 0%, rgba(8, 11, 16, 0.34) 55%, transparent 82%);
+}
+
+.intro-brand-content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 28px;
+  pointer-events: auto;
+}
+
+.intro-brand-mark {
+  width: 62px;
+  height: 62px;
+  margin-bottom: 20px;
+}
+
+.intro-brand-title {
+  font-family: var(--font-display);
+  font-size: clamp(40px, 6vw, 72px);
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-indent: 0.22em;
+  color: var(--pearl);
+  line-height: 1.04;
+}
+
+.intro-brand-subtitle {
+  margin-top: 10px;
+  font-family: var(--font-mono);
+  font-size: clamp(11px, 1.35vw, 13.5px);
+  font-weight: 500;
+  letter-spacing: 0.42em;
+  text-indent: 0.42em;
+  color: var(--aurora);
+}
+
+.intro-route-line {
+  width: min(380px, 80vw);
+  height: 22px;
+  margin: 22px 0 16px;
+}
+
+.route-draw {
+  stroke-dasharray: 360;
+  stroke-dashoffset: 360;
+}
+
+.intro-brand-stage--visible .route-draw {
+  animation: draw-route 1.3s var(--ease-cinematic) forwards;
+}
+
+@keyframes draw-route {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.intro-tagline {
+  font-family: var(--font-mono);
+  font-size: clamp(11px, 1.2vw, 12.5px);
+  font-weight: 500;
+  letter-spacing: 0.32em;
+  text-indent: 0.32em;
+  color: rgba(242, 245, 244, 0.84);
+}
+
+.intro-enter-btn {
+  margin-top: 26px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 24px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--teal);
+  background-color: var(--teal);
+  color: #061418;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.intro-bottom {
+  position: absolute;
+  left: 28px;
+  right: 28px;
+  bottom: 24px;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.intro-progress-track {
+  height: 2px;
+  width: 100%;
+  background-color: rgba(135, 148, 157, 0.22);
+  overflow: hidden;
+}
+
+.intro-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #00c9b7, #65e7f2, #a99bff);
+  transition: width 90ms linear;
+}
+
+.intro-chapters {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.16em;
+  color: rgba(135, 148, 157, 0.55);
+}
+
+.intro-chapter--active {
+  color: var(--aurora);
+}
+
+@media (max-width: 640px) {
+  .intro-topbar {
+    padding: 14px 16px;
+  }
+
+  .intro-whisper {
+    display: none;
+  }
+
+  .intro-bottom {
+    left: 16px;
+    right: 16px;
+  }
+
+  .intro-chapters {
+    font-size: 8px;
+  }
+}

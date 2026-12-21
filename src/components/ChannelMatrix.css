@@ -1,0 +1,124 @@
+.channel-matrix-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.matrix-meta {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--aurora);
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--teal-border);
+  background-color: var(--teal-soft);
+}
+
+.opt-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background-color: rgba(8, 11, 16, 0.56);
+}
+
+.opt-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  min-width: 620px;
+}
+
+.opt-table th,
+.opt-table td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.opt-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.opt-table thead th {
+  background-color: rgba(16, 43, 53, 0.52);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--slate);
+}
+
+.opt-row--current {
+  background-color: rgba(0, 201, 183, 0.1);
+}
+
+.opt-row--clickable {
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+}
+
+.opt-row--clickable:hover {
+  background-color: rgba(101, 231, 242, 0.06);
+}
+
+.opt-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--pearl);
+}
+
+.current-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--teal);
+}
+
+.opt-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--pearl);
+}
+
+.opt-action {
+  text-align: right;
+}
+
+.opt-apply-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-default);
+  background-color: var(--bg-surface-inset);
+  color: var(--pearl);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  transition:
+    border-color var(--transition-fast),
+    background-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.opt-apply-btn:hover {
+  border-color: var(--teal);
+  background-color: var(--teal);
+  color: #061418;
+}
+
+.opt-active-lbl {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--aurora);
+}

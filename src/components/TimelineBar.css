@@ -1,0 +1,203 @@
+.timeline-panel {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 22px;
+  padding: 15px 20px;
+}
+
+.timeline-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.timeline-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-default);
+  background-color: var(--bg-surface-inset);
+  color: var(--pearl);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  transition:
+    border-color var(--transition-fast),
+    background-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.timeline-btn:hover {
+  background-color: var(--bg-hover);
+  border-color: var(--aurora);
+}
+
+.timeline-btn--primary {
+  min-width: 96px;
+  border-color: var(--teal-border);
+  background-color: var(--teal-soft);
+  color: var(--aurora);
+}
+
+.timeline-btn--primary:hover {
+  background-color: rgba(0, 201, 183, 0.22);
+  border-color: var(--teal);
+}
+
+.timeline-btn--active {
+  background-color: var(--teal);
+  border-color: var(--teal);
+  color: #061418;
+}
+
+.timeline-btn--active:hover {
+  background-color: var(--teal-hover);
+}
+
+.timeline-track-area {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.timeline-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.timeline-clock {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--pearl);
+}
+
+.timeline-clock__total {
+  color: var(--slate-dim);
+  font-weight: 400;
+}
+
+.timeline-pct {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--aurora);
+}
+
+.timeline-scrubber {
+  padding: 6px 0;
+  cursor: pointer;
+}
+
+.timeline-rail {
+  position: relative;
+  height: 5px;
+  border-radius: var(--radius-pill);
+  background-color: rgba(8, 11, 16, 0.72);
+  border: 1px solid var(--border-subtle);
+}
+
+.timeline-fill {
+  position: absolute;
+  left: -1px;
+  top: -1px;
+  bottom: -1px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, var(--teal), var(--aurora));
+  transition: width 120ms linear;
+}
+
+.timeline-thumb {
+  position: absolute;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background-color: var(--pearl);
+  border: 2.5px solid var(--teal);
+  transform: translate(-50%, -50%);
+  transition: left 120ms linear, transform var(--transition-fast);
+}
+
+.timeline-scrubber:hover .timeline-thumb {
+  transform: translate(-50%, -50%) scale(1.18);
+}
+
+.timeline-ticks {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  color: var(--slate-dim);
+}
+
+.timeline-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 13px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface-inset);
+  color: var(--teal);
+  min-width: 215px;
+}
+
+.timeline-status--running {
+  color: var(--aurora);
+  border-color: var(--aurora-border);
+  background-color: var(--aurora-soft);
+}
+
+.timeline-status--paused {
+  color: var(--status-warn);
+  border-color: var(--status-warn-border);
+  background-color: var(--status-warn-muted);
+}
+
+.timeline-status--complete {
+  color: var(--lavender);
+  border-color: var(--lavender-border);
+  background-color: var(--lavender-soft);
+}
+
+.timeline-status__text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.timeline-status__label {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  color: var(--slate-dim);
+}
+
+.timeline-status__value {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+@media (max-width: 960px) {
+  .timeline-panel {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .timeline-status {
+    min-width: 0;
+    width: 100%;
+  }
+}

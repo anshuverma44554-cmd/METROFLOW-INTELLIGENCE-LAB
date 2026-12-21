@@ -1,0 +1,44 @@
+.exp-log-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.exp-count {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  color: var(--slate);
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface-inset);
+}
+
+.exp-empty {
+  padding: 15px 16px;
+  border-radius: var(--radius-sm);
+  border: 1px dashed var(--border-default);
+  background-color: var(--bg-surface-inset);
+  font-size: 12.5px;
+  color: var(--slate);
+  line-height: 1.5;
+}
+
+.exp-empty strong {
+  color: var(--pearl);
+}
+
+.exp-run-id {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+  color: var(--aurora) !important;
+  font-weight: 700;
+}
+
+.exp-time {
+  font-size: 9.5px;
+  font-weight: 400;
+  color: var(--slate-dim);
+}
