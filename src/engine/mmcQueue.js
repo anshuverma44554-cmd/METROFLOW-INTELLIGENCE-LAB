@@ -94,8 +94,13 @@ export function getMinimumStableChannels(lambda, mu) {
     return null;
   }
   const exact = lambda / mu;
-  const minC = Math.floor(exact) + 1;
-  return Math.max(1, minC);
+  // Align with calculateMMC's stability threshold (ρ < 1 - STABILITY_EPSILON)
+  // to avoid float division under-shoot such as 0.3 / 0.1 === 2.9999999999999996.
+  let minC = Math.max(1, Math.floor(exact) + 1);
+  while (lambda / (minC * mu) >= 1 - STABILITY_EPSILON || minC * mu - lambda <= 0) {
+    minC += 1;
+  }
+  return minC;
 }
 
 /**
@@ -365,14 +370,47 @@ export function compareScenarios(scenarioA, scenarioB) {
   if (!resA.isValid || !resB.isValid) {
     return {
       winner: 'none',
+      equalDemand: false,
       summary: 'Both scenarios require valid inputs before they can be compared.',
       deltas: null,
+    };
+  }
+
+  const lamA = resA.inputs.arrivalRate;
+  const lamB = resB.inputs.arrivalRate;
+  const equalDemand =
+    Math.abs(lamB - lamA) <= Math.max(1e-9, Math.max(Math.abs(lamA), Math.abs(lamB)) * 1e-9);
+
+  if (!equalDemand) {
+    const bothStable = resA.isStable && resB.isStable;
+    const deltas = {
+      rho: resB.metrics.utilisationPercent - resA.metrics.utilisationPercent,
+      lq: bothStable ? resB.metrics.lq - resA.metrics.lq : null,
+      wq: bothStable ? resB.metrics.wq - resA.metrics.wq : null,
+      pWait: bothStable ? (resB.metrics.pWait - resA.metrics.pWait) * 100 : null,
+    };
+
+    let summary;
+    if (bothStable) {
+      summary = `Different demand levels: ${scenarioA.name} (λ = ${formatNum(lamA, 2)} pax/min) and ${scenarioB.name} (λ = ${formatNum(lamB, 2)} pax/min) do not have equal arrival rates. This is not an equal-demand comparison — lower Wq here does not automatically mean a better operational design. Match λ across both scenarios to compare staffing or service efficiency fairly.`;
+    } else if (!resA.isStable && !resB.isStable) {
+      summary = `Different demand levels: both scenarios are UNSTABLE at unequal arrival rates (λ = ${formatNum(lamA, 2)} vs. ${formatNum(lamB, 2)} pax/min). Neither converges to a finite steady state, and this is not an equal-demand comparison.`;
+    } else {
+      summary = `Different demand levels: ${scenarioA.name} (λ = ${formatNum(lamA, 2)} pax/min, ${resA.status}) and ${scenarioB.name} (λ = ${formatNum(lamB, 2)} pax/min, ${resB.status}) have different arrival rates. This is not an equal-demand comparison — match λ across both scenarios to evaluate operational design changes fairly.`;
+    }
+
+    return {
+      winner: 'none',
+      equalDemand: false,
+      summary,
+      deltas,
     };
   }
 
   if (resA.isStable && !resB.isStable) {
     return {
       winner: 'A',
+      equalDemand: true,
       summary: `${scenarioA.name} performs better — it remains STABLE (${formatNum(resA.metrics.utilisationPercent, 1)}% load), whereas ${scenarioB.name} is UNSTABLE and accumulates unbounded queues.`,
       deltas: {
         rho: resB.metrics.utilisationPercent - resA.metrics.utilisationPercent,
@@ -386,6 +424,7 @@ export function compareScenarios(scenarioA, scenarioB) {
   if (!resA.isStable && resB.isStable) {
     return {
       winner: 'B',
+      equalDemand: true,
       summary: `${scenarioB.name} performs better — it achieves a STABLE operating point (${formatNum(resB.metrics.utilisationPercent, 1)}% load), resolving the instability in ${scenarioA.name}.`,
       deltas: {
         rho: resB.metrics.utilisationPercent - resA.metrics.utilisationPercent,
@@ -401,6 +440,7 @@ export function compareScenarios(scenarioA, scenarioB) {
     const lessOverloaded = Math.abs(diffRho) < 1e-6 ? 'tie' : diffRho < 0 ? 'B' : 'A';
     return {
       winner: lessOverloaded,
+      equalDemand: true,
       summary:
         lessOverloaded === 'tie'
           ? 'Both scenarios are UNSTABLE at the same overload ratio. Add channels or increase μ to restore stability.'
@@ -432,6 +472,7 @@ export function compareScenarios(scenarioA, scenarioB) {
 
   return {
     winner,
+    equalDemand: true,
     summary,
     deltas: {
       rho: dRho,

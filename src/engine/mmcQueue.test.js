@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {
   calculateMMC,
   compareScenarios,
+  getMinimumStableChannels,
   validateMMCInputs,
   SYSTEM_STATUS,
   buildUtilisationCurve,
@@ -149,7 +150,7 @@ test('Invalid inputs return INVALID INPUT with diagnostic messages', () => {
   }
 });
 
-test('compareScenarios identifies better stable option and prefers stable over unstable', () => {
+test('compareScenarios identifies better equal-demand option and prefers stable over unstable', () => {
   const base = {
     name: 'Baseline',
     result: calculateMMC({ arrivalRate: 42, serviceRate: 14, serviceChannels: 4 }),
@@ -159,21 +160,85 @@ test('compareScenarios identifies better stable option and prefers stable over u
     result: calculateMMC({ arrivalRate: 42, serviceRate: 14, serviceChannels: 5 }),
   };
   const overloaded = {
-    name: 'Overloaded',
+    name: 'Overloaded (λ=60, c=4)',
     result: calculateMMC({ arrivalRate: 60, serviceRate: 14, serviceChannels: 4 }),
+  };
+  const recovered = {
+    name: 'Recovered (λ=60, c=5)',
+    result: calculateMMC({ arrivalRate: 60, serviceRate: 14, serviceChannels: 5 }),
   };
 
   const cmp1 = compareScenarios(base, extraChannel);
   assert.equal(cmp1.winner, 'B');
+  assert.equal(cmp1.equalDemand, true);
   assert.ok(cmp1.deltas.wq < 0);
   assert.ok(cmp1.deltas.lq < 0);
 
-  const cmp2 = compareScenarios(overloaded, base);
+  const cmp2 = compareScenarios(overloaded, recovered);
   assert.equal(cmp2.winner, 'B');
+  assert.equal(cmp2.equalDemand, true);
   assert.equal(cmp2.deltas.wq, null);
 
   const cmpTie = compareScenarios(base, { name: 'Copy', result: base.result });
   assert.equal(cmpTie.winner, 'tie');
+  assert.equal(cmpTie.equalDemand, true);
+});
+
+test('compareScenarios refuses to crown a winner when arrival rates differ', () => {
+  const normal = {
+    name: 'Normal (λ=24)',
+    result: calculateMMC({ arrivalRate: 24, serviceRate: 14, serviceChannels: 4 }),
+  };
+  const rush = {
+    name: 'Rush (λ=42)',
+    result: calculateMMC({ arrivalRate: 42, serviceRate: 14, serviceChannels: 4 }),
+  };
+  const overloaded = {
+    name: 'Overloaded (λ=68)',
+    result: calculateMMC({ arrivalRate: 68, serviceRate: 14, serviceChannels: 4 }),
+  };
+
+  const cmpDiffStable = compareScenarios(normal, rush);
+  assert.equal(cmpDiffStable.winner, 'none');
+  assert.equal(cmpDiffStable.equalDemand, false);
+  assert.ok(Number.isFinite(cmpDiffStable.deltas.wq) && cmpDiffStable.deltas.wq > 0);
+  assert.match(cmpDiffStable.summary, /equal-demand/i);
+
+  const cmpDiffMixed = compareScenarios(overloaded, rush);
+  assert.equal(cmpDiffMixed.winner, 'none');
+  assert.equal(cmpDiffMixed.equalDemand, false);
+  assert.equal(cmpDiffMixed.deltas.wq, null);
+  assert.match(cmpDiffMixed.summary, /different arrival rates/i);
+});
+
+test('getMinimumStableChannels handles floating-point division boundaries cleanly', () => {
+  const boundaryPairs = [
+    [0.3, 0.1, 4],
+    [0.6, 0.2, 4],
+    [0.7, 0.1, 8],
+    [1.2, 0.2, 7],
+    [1.4, 0.2, 8],
+  ];
+
+  for (const [lambda, mu, expectedMinC] of boundaryPairs) {
+    const minC = getMinimumStableChannels(lambda, mu);
+    assert.equal(minC, expectedMinC, `minC(${lambda}, ${mu})`);
+
+    const atMinC = calculateMMC({ arrivalRate: lambda, serviceRate: mu, serviceChannels: minC });
+    assert.equal(atMinC.status, SYSTEM_STATUS.STABLE, `(${lambda}, ${mu}, c=${minC}) must be STABLE`);
+    assert.equal(atMinC.isStable, true);
+
+    const belowMinC = calculateMMC({
+      arrivalRate: lambda,
+      serviceRate: mu,
+      serviceChannels: minC - 1,
+    });
+    assert.equal(
+      belowMinC.status,
+      SYSTEM_STATUS.UNSTABLE,
+      `(${lambda}, ${mu}, c=${minC - 1}) must be UNSTABLE`,
+    );
+  }
 });
 
 test('buildUtilisationCurve produces monotonic stable waiting-time curve', () => {
